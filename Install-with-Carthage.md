@@ -7,12 +7,11 @@ github "inbeacon/InbeaconSdk-IOS" ~>2.0
 And run `carthage update`. This will update the universal InbeaconSdk-IOS framework in the Carthage checkouts directory.
 
 ## Add the framework to your project
-    <td>To include the SDK. Make sure the framework is embedded, as it is a dynamic framework</td>
-  Drag the framework to your project and make sure the framework is embedded, as it is a dynamic framework. Dragging it from your project list to the "embedded binaries" chapter is sufficient as this automatically adds it to the linked-framework-and-libraries chapter
+Drag the framework to your project and make sure the framework is embedded, as it is a dynamic framework. Dragging it from your project list to the "embedded binaries" chapter is sufficient as this automatically adds it to the linked-framework-and-libraries chapter
 
   ![image alt text](https://github.com/inbeacon/InbeaconSdk-IOS/blob/master/documentation/image_9.png)
 
-1. ##### Add descriptions for use of Location
+## Add descriptions for use of Location
 
   Add two text items to the custom target info.
   >Note
