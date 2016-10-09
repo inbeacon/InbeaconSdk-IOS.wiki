@@ -1,25 +1,10 @@
-
-### Using Carthage
-
 Add the inbeacon SDK to your Cartfile with
 ```ruby
 github "inbeacon/InbeaconSdk-IOS" ~>2.0
 ```
 And run `carthage update`. This will update the universal InbeaconSdk-IOS framework in the Carthage checkouts directory.
 
-### Using files from the github repository
-
-- Universal `InbeaconSdk.framework` : everything included for working with the inBeacon API Architectures in the inBeaconSdk framework are: i386 x86_64 armv7 arm64
-
-- `bitcoded_framwork/InbeaconSdk.framework` : stripped version with only armv7 and arm64 for use with bitcode
-
-- Resources directory with notification sounds to be copied into your app bundle
-
->Note
->Two example xcode projects are provided (one in objective-C and one in swift) in the example directory.
-
-
-### Steps
+### Implementation steps
 
 Using Carthage or downloaded files, a few application settings must be configured for correct integration of the SDK:
 
