@@ -13,7 +13,7 @@ Integrating inBeacon is now easier than ever. It’s a matter of pasting a few l
 * [inBeacon iOS swift and objective-c SDK](https://github.com/inbeacon/InbeaconSdk-IOS)		(available)
 * [inBeacon Android java SDK](https://github.com/inbeacon/InbeaconSdk-android)				(available)
 * [inBeacon Xamarin Android & iOS SDK](https://github.com/inbeacon/InbeaconSdk-xamarin)			(available)
-* inBeacon Cordova Android & iOS SDK			(available)
+* [inBeacon Cordova Android & iOS SDK](https://github.com/inbeacon/cordova-plugin-inbeacon)			(available)
 
 
 
