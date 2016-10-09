@@ -389,9 +389,11 @@ A user property has been changed by the backend
 "Key": user-property  
 ]
 
-###inb:region
+### `inb:region`
 Send when entering or leaving a region (set of beacons with the same UUID)
+
 Userinfo:
+
 ```
 [
 "rid": <id of region>,
@@ -400,8 +402,9 @@ Userinfo:
 ]
 ```
 
-### inb:location
+### `inb:location`
 Send when entering or leaving a location (set of beacons with the same UUID and major)
+
 ```
 [
 "uuid": uuid.UUIDString,
@@ -410,8 +413,9 @@ Send when entering or leaving a location (set of beacons with the same UUID and 
 ]
 ```
  
-### inb:proximity
+### `inb:proximity`
 send when entering or leaving a proximity range
+
 ```
 [
 "uuid":uuid.UUIDString,
@@ -421,9 +425,12 @@ send when entering or leaving a proximity range
 "prox":prox.rawValue // “N”, “F”, “I” (near/far/imm)
 ]
 ```
-### inb:geofence
+
+### `inb:geofence`
 Send when entering or leaving a geofence
+
 Userinfo:
+
 ```
 [
 "Fid":id,            // geofence ID see inbeacon beackend
@@ -431,23 +438,28 @@ Userinfo:
 ]
 ```
 
-### inb:trigger
-(internal notification)
-Send when an offline trigger is fired  
+### `inb:trigger`
+>(internal notification)
+
+Send when an offline trigger is fired 
+ 
 ```
 [
 "Id":id              // trigger ID see inbeacon backend
 ]
 ```
 
-### inb:didreceivelocalnotification
-(internal notification)
+### `inb:didreceivelocalnotification`
+>(internal notification)
+
 Send when a local notification is opened that was initiated by inbeacon.
+
 ```
 [
 "tid": trigger id    // trigger ID see inbeacon backend
 ]
 ```
 
+---
 > Instead of using the inb:region, inb:proximity, inb:location, inb:geofence or inb:trigger events, it is more flexible and easier to have your app react on inb:AppEvent and set up the corresponding trigger in the campaign designer.
 
