@@ -376,12 +376,13 @@ All events start with inb: for namespacing purposes
     <td>inb:AppEvent
 </td>
     <td>An app-event action has been triggered.
-
+```
 Userinfo:
 [
 "id": triggerId, (id of the trigger block)
 "argument": appArgument
 ]
+```
 You can define an app-event in the campaign designer:
 
 
