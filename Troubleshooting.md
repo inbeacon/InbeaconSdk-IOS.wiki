@@ -1,5 +1,6 @@
+### Compile error dyld: Library not loaded
 `Compile error dyld: Library not loaded: @rpath/libswiftCore.dylib Reason: image not found`
-> Set "embedded content uses swift code" flag to YES in build settings
+Solution: Set "embedded content uses swift code" flag to YES in build settings
 
 Logging
 🔴🔴 SDK: ##########  ###### Error: NSLocationAlwaysUsageDescription not defined in plist
