@@ -30,3 +30,5 @@ This can be the result from copy-pasting from PDF documents etc.
 
 ---
 If you are running into problems while integrating the SDK you can always create a ticket using the help button at the bottom of the screen in the inbeacon backend (console.inbeacon.nl) or email to [support@inbeacon.nl](mailto:support@inbeacon.nl)
+
+`Previous:` [Simple example, minimal setup](https://github.com/inbeacon/InbeaconSdk-IOS/wiki/Example-code)
