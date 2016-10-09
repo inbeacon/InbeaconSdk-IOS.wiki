@@ -1,4 +1,4 @@
-## Before your start: Considerations for integration
+## Considerations for integration
 
 ### Permissions
 
