@@ -42,7 +42,9 @@ Using CocoaPods, a few application settings must be configured for correct integ
 
   ![image alt text](https://github.com/inbeacon/InbeaconSdk-IOS/blob/master/documentation/image_6.png)
 
-## Full background mode for location updates *(when using full-background mode only)*
+## Full background mode for location updates 
+  > Only when using full-background mode
+
   If you choose to run your app in full background mode you will need to add location update background mode to your info.plist / application settings:
 
   Turn background Mode on for Location updates. This allows ranging of beacon proximities in the background at any time, and removes the 3 minutes limit on ranging after entering a region.
