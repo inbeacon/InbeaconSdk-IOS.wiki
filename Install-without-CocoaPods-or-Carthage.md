@@ -1,4 +1,4 @@
-# Using files from the github repository
+## Using files from the github repository
 
 - Universal `InbeaconSdk.framework` : everything included for working with the inBeacon API Architectures in the inBeaconSdk framework are: i386 x86_64 armv7 arm64
 
@@ -6,61 +6,24 @@
 
 - Resources directory with notification sounds to be copied into your app bundle
 
-# Steps
+## Steps
 
-Using Carthage or downloaded files, a few application settings must be configured for correct integration of the SDK:
+### Add the framework to your project
 
-<table>
-  <tr>
-    <td>What</td>
-    <td>Why</td>
-  </tr>
-  <tr>
-    <td>1. add the inBeacon framework
-</td>
-    <td>To include the SDK. Make sure the framework is embedded, as it is a dynamic framework</td>
-  </tr>
-  <tr>
-    <td>2. add descriptions for use of Location </td>
-    <td>In iOS, iBeacon functionality makes your app location-aware. For this reason the app needs two descriptions that are shown in the permission alerts for use of Location. </td>
-  </tr>
-  <tr>
-    <td>3. add resources to your app bundle</td>
-    <td>inBeacon allows you to select customized notification sounds. These files need to be in your main application bundle (notification sounds cannot be included in a framework bundle)</td>
-  </tr>
-  <tr>
-    <td>4. Full background mode for location updates</td>
-    <td>If you choose to run your app in full background mode (recommended for full iBeacon functionality) you need to enable / add this setting. </td>
-  </tr>
-  <tr>
-    <td>5. Embedded code contains Swift	</td>
-    <td>Set this flag to Yes (only for objective-C projects)</td>
-  </tr>
-</table>
+Drag the framework to your project and make sure the framework is embedded, as it is a dynamic framework. Dragging it from your project list to the "embedded binaries" chapter is sufficient as this automatically adds it to the linked-framework-and-libraries chapter
 
+![image alt text](https://github.com/inbeacon/InbeaconSdk-IOS/blob/master/documentation/image_9.png)
 
+### Add descriptions for use of Location
+>Without this description, the app never asks for permission to use location and inBeacon won’t function!
 
-1. ##### Add the framework to your project
+![image alt text](https://github.com/inbeacon/InbeaconSdk-IOS/blob/master/documentation/image_10.png)
 
-  Drag the framework to your project and make sure the framework is embedded, as it is a dynamic framework. Dragging it from your project list to the "embedded binaries" chapter is sufficient as this automatically adds it to the linked-framework-and-libraries chapter
+Add: `NSLocationAlwaysUsageDescription`   
+Text that is shown under the permission dialog when asked for "even when you are not using the app" location permission (this is the default permission needed to use the inBeacon SDK)
 
-  ![image alt text](https://github.com/inbeacon/InbeaconSdk-IOS/blob/master/documentation/image_9.png)
-
-1. ##### Add descriptions for use of Location
-
-  Add two text items to the custom target info.
-  >Note
-  >Without these, the app never asks for permission to use location and inBeacon won’t function!
-
-  ![image alt text](https://github.com/inbeacon/InbeaconSdk-IOS/blob/master/documentation/image_10.png)
-
-  Add: **NSLocationAlwaysUsageDescription**   
-
-  Text that is shown under the permission dialog when asked for "even when you are not using the app" location permission (this is the default permission needed to use the inBeacon SDK)
-
-  Optional:**NSLocationWhenInUseUsageDescription**  
-
-  Text that is shown under the permission dialog when asked for "while using the app in the foreground". This is only necessary when using the 2-step “Selective Location Authorisation” mode.
+Optionally, add: `NSLocationWhenInUseUsageDescription`
+Text that is shown under the permission dialog when asked for "while using the app in the foreground". This is only necessary when using the 2-step “Selective Location Authorisation” mode.
 
   ![image alt text](https://github.com/inbeacon/InbeaconSdk-IOS/blob/master/documentation/image_11.png)
 
