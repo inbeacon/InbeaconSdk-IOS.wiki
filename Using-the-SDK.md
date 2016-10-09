@@ -367,7 +367,7 @@ NSNotificationCenter.default.addObserver(self, selector: #selector(userInfoUpdat
 
 All events start with inb: for namespacing purposes
 
-* ### `inb:AppEvent`
+>### `inb:AppEvent`
 An app-event action has been triggered.
 ```
 Userinfo:
