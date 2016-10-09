@@ -1,34 +1,28 @@
 ### Compile error dyld: Library not loaded
 `Compile error dyld: Library not loaded: @rpath/libswiftCore.dylib Reason: image not found`
-Solution: Set "embedded content uses swift code" flag to YES in build settings
+##### Solution:
+- Set "embedded content uses swift code" flag to YES in build settings
 
-Logging
-🔴🔴 SDK: ##########  ###### Error: NSLocationAlwaysUsageDescription not defined in plist
-</td>
-    <td>include the NSLocationAlwaysUsageDescription
-Value in your plist for iBeacon interactions</td>
-  </tr>
-  <tr>
-    <td>Runtime error
-dyld: Library not loaded: @rpath/InbeaconSdk.framework/InbeaconSdk
-Reason: image not found
-</td>
-    <td>Include the framework in the “embedded libraries” section of the General tab of the target</td>
-  </tr>
-  <tr>
-    <td>Link error:
-ld: warning: ignoring file /Users/rvw/proj/iPhoneapps/xcodeProjects/test/inbeaconSDKv2testobjc/InbeaconSdk.framework/InbeaconSdk, missing required architecture x86_64 in file /Users/rvw/proj/iPhoneapps/xcodeProjects/test/inbeaconSDKv2testobjc/InbeaconSdk.framework/InbeaconSdk (2 slices)
+### Logging error NSLocationAlwaysUsageDescription not defined in plist
+`🔴🔴 SDK: ##########  ###### Error: NSLocationAlwaysUsageDescription not defined in plist`
+##### Solution:
+- include the NSLocationAlwaysUsageDescription Value in your plist for iBeacon interactions
+
+### Runtime error dyld: Library not loaded:
+`dyld: Library not loaded: @rpath/InbeaconSdk.framework/InbeaconSdk Reason: image not found`
+##### Solution:
+- Include the framework in the “embedded libraries” section of the General tab of the target
+
+### Link error: ld: warning: ignoring file 
+`ld: warning: ignoring ..../InbeaconSdk.framework/InbeaconSdk, missing required architecture x86_64 in file /Users/rvw/proj/iPhoneapps/xcodeProjects/test/inbeaconSDKv2testobjc/InbeaconSdk.framework/InbeaconSdk (2 slices)
 Undefined symbols for architecture x86_64:
   "_OBJC_CLASS_$__TtC11InbeaconSdk11InbeaconSdk", referenced from:
       objc-class-ref in AppDelegate.o
-ld: symbol(s) not found for architecture x86_64
-</td>
-    <td>You used the iphoneOS version of the framework for a simulator environment. Use the “universal” version of the framework.
+ld: symbol(s) not found for architecture x86_64`
+##### Solution:
+- You used the iphoneOS version of the framework for a simulator environment. Use the “universal” version of the framework. The iphoneOS version only contains the arm7 and arm64 architectures. 
 
-The iphoneOS version only contains the arm7 and arm64 architectures. </td>
-  </tr>
-  <tr>
-    <td>App crash
+App crash
 0x100149a10 <+3120>: brk    #0x1  EXC_BREAKPOINT
 
 </td>
