@@ -388,6 +388,7 @@ A user property has been changed by the backend
 [
 "Key": user-property  
 ]
+```
 
 ### `inb:region`
 Send when entering or leaving a region (set of beacons with the same UUID)
