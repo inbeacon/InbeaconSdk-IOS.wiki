@@ -23,7 +23,7 @@ Using CocoaPods, a few application settings must be configured for correct integ
   ```
   After this run ‘pod install’ and you’re good to go.
 
-1. ## Add descriptions for use of Location
+## Add descriptions for use of Location
 
   Add two text items to the custom target info.
 
