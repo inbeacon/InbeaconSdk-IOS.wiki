@@ -1,17 +1,7 @@
+`Compile error dyld: Library not loaded: @rpath/libswiftCore.dylib Reason: image not found`
+> Set "embedded content uses swift code" flag to YES in build settings
 
-<table>
-  <tr>
-    <td>Problem</td>
-    <td>Solution</td>
-  </tr>
-  <tr>
-    <td>Compile error
-dyld: Library not loaded: @rpath/libswiftCore.dylib
-Reason: image not found</td>
-    <td>Set "embedded content uses swift code" flag to YES in build settings</td>
-  </tr>
-  <tr>
-    <td>Logging
+Logging
 🔴🔴 SDK: ##########  ###### Error: NSLocationAlwaysUsageDescription not defined in plist
 </td>
     <td>include the NSLocationAlwaysUsageDescription
