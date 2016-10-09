@@ -92,86 +92,33 @@ func application(_ application: UIApplication, didReceive notification: UILocalN
 
 ## didReceiveUserNotification()
 >New in xCode 8 / iOS 10
-Working with the iOS 10 UserNotification framework? In that case you can replace the `didReceiveLocalNotification` as described above with a call to `didReceiveUserNotification`
-  ```swift
-  //Swift
-  InbeaconSdk.sharedInstance.didReceiveUserNotification(notification)
-  ```
-  ```objc
-  //Objective-C
-  [InbeaconSdk.sharedInstance didReceiveUserNotification:notification];
-  ```
-  Forward the notification in your UserNotification delegate as follows:
-  ```swift
-  //Swift
-  func userNotificationCenter(_ center: UNUserNotificationCenter,didReceive response: UNNotificationResponse, withCompletionHandler completionHandler: @escaping () -> Void) {
+
+Working with the new iOS 10 UserNotification framework? In that case you can replace the `didReceiveLocalNotification` as described above with a call to `didReceiveUserNotification`
+```swift
+//Swift
+func didReceiveUserNotification(_ notification: UNNotification) -> Bool
+```
+```objc
+//Objective-C
+- (BOOL) didReceiveUserNotification: (UNNotification *) notification
+```
+>Example  
+>Forward the notification in your UserNotification delegate as follows:
+```swift
+//Swift
+func userNotificationCenter(_ center: UNUserNotificationCenter,didReceive response: UNNotificationResponse, withCompletionHandler completionHandler: @escaping () -> Void) {
         If !InbeaconSdk.sharedInstance.didReceiveUserNotification(response.notification) {
                   // not handled by inbeaconSdk, so we need to handle it ourselves (or not..)
         }
         completionHandler()
   }
-  ```
-
-  ```objc
-  //Objective-C
-  - (void)userNotificationCenter:(UNUserNotificationCenter *)center didReceiveNotificationResponse:(UNNotificationResponse *)response withCompletionHandler:(void (^)())completionHandler {
-    [InbeaconSdk.sharedInstance didReceiveUserNotification: response.notification];
-  }
-  ```
-
->Note
-
->This is the minimum setup for integrating the inBeacon SDK.
-
-
-### Full code examples for minimal setup:
-
-#### `File: AppDelegate.swift`
-
-```swift
-// Swift
-import UIKit
-import InbeaconSdk
-
-@UIApplicationMain
-class AppDelegate: UIResponder, UIApplicationDelegate {
-
-    var window: UIWindow?
-
-    func application(application: UIApplication, didFinishLaunchingWithOptions launchOptions: [NSObject: AnyObject]?) -> Bool {
-        InbeaconSdk.createWith(clientId: "<your client-ID>", clientSecret: "<your client-Secret")
-        return true
-    }
-
-    func application(_ application: UIApplication, didReceive notification: UILocalNotification) {
-        InbeaconSdk.sharedInstance.didReceiveLocalNotification(notification)
-    }
-}
 ```
-
-#### `File: AppDelegate.m`
 ```objc
-// Objective-C
-
-#import "AppDelegate.h"
-@import InbeaconSdk;
-
-@interface AppDelegate ()
-@end
-
-@implementation AppDelegate
-
-- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
-    [InbeaconSdk createWithClientID: @"<your client-id>" andClientSecret: @"<your client-secret>"];   
-    return YES;
-}
-
-- (void)application:(UIApplication *)application didReceiveLocalNotification:(UILocalNotification *)notification {
-    [InbeaconSdk.sharedInstance didReceiveLocalNotification:notification];
+//Objective-C
+- (void)userNotificationCenter:(UNUserNotificationCenter *)center didReceiveNotificationResponse:(UNNotificationResponse *)response withCompletionHandler:(void (^)())completionHandler {
+    [InbeaconSdk.sharedInstance didReceiveUserNotification: response.notification];
 }
 ```
-
-### Optional SDK features
 
 #### `logLevel`
 - The SDK can log detailed information to the console, but the amount is controlled by the logLevel. By default, the logLevel is set to `Severe`, but you can increase the loglevel by setting it:
