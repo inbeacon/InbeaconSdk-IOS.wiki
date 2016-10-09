@@ -9,7 +9,7 @@ Using CocoaPods, a few application settings must be configured for correct integ
   </tr>
   <tr>
     <td>1. Add the inBeaconSDK to your Podfile </td>
-    <td>To get the latest version of the InbeaconSdk from cocoapods
+    <td>
 </td>
   </tr>
   <tr>
@@ -28,8 +28,9 @@ Using CocoaPods, a few application settings must be configured for correct integ
 
 
 ## 1. Add the inbeacon SDK to your podfile
-
-  Add this to your Podfile (xcode 8 from version 2.1 upwards. Xcode 7 up to version 2.0.x)
+  To get the latest version of the InbeaconSdk from cocoapods, add this to your Podfile 
+  - xcode 8 from version 2.1 upwards. 
+  - Xcode 7 use version 2.0.x
   ```ruby
   pod ‘InbeaconSdk’, '~> 2.1'
   ```
