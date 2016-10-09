@@ -124,6 +124,7 @@ In case of a rejection when using FULL BACKGROUND mode, we’ve used this plea s
 
 >So please reconsider the rejection.
 
-|:---|---:|
+|       |       |
+|:------|------:|
 |Prev: [Home]((https://github.com/inbeacon/InbeaconSdk-IOS/wiki)|
 |Next: [Installing the SDK](https://github.com/inbeacon/InbeaconSdk-IOS/wiki/Installing-the-SDK) |
