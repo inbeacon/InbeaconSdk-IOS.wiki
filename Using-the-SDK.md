@@ -10,7 +10,8 @@ import InbeaconSdk
 ```
 
 ### InbeaconSdk.CreateWith(ClientID:  ClientSecret:)
-Initialize with your credentials. After creation you can access the created singleton instance using `InbeaconSdk.sharedInstance` 
+Initialize the SDK with your credentials. This will create a singleton instance that is always accessible using `InbeaconSdk.sharedInstance` 
+
 ```swift
 //Swift
 class func createWith(clientId: "<your client-ID>",clientSecret: "<your client-secret>") -> InbeaconSdk
