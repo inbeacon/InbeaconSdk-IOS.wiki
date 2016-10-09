@@ -200,154 +200,94 @@ The inBeacon backend has user information for each device. The user information 
 
 * Tags. Users can be tagged, a tag is basically a property without a value
 
-User properties are **persistent** on the device, and also **automatically synchronized** **with the backend** and thus will even *survive an app re-install *(on both iOS and Android)
+User properties are **persistent** on the device, and also **automatically synchronized with the backend** and thus will even **survive an app re-install**(on both iOS and Android)
 
-Replication with the backend works both ways: Local updates are send to the server, server updates are send to the backend. Because the device initiates the communication, updates from server to device do not occur immediately but will have to wait until the device starts the next communcation cycle.
+Replication with the backend works both ways: Local updates are send to the server, server updates are send to the backend. Because the device initiates the communication, updates from server to device do not occur immediately but will have to wait until the device starts the next communication cycle.
 
-<table>
-  <tr>
-    <td>Swift
+```Swift
+//Swift
 
-Get and set user properties using a subscript on the user property of the inbeacon instance:
-
-Let email:String?=
-InbeaconSdk.sharedInstance.user["email"]
-
+//Get and set user properties using a subscript on the user property of the inbeacon instance:
+Let email:String?=InbeaconSdk.sharedInstance.user["email"]
 InbeaconSdk.sharedInstance.user[“name”]=”jean”
 
+//User properties can be String, Int, Double or Bool:
 
-User properties can be String, Int, Double or Bool:
+let age:Int = InbeaconSdk.sharedInstance.user[“age”]
+let bodyweight:Double = InbeaconSdk.sharedInstance.user[“weight”]
+let isMember:Bool = InbeaconSdk.sharedInstance.user[“ismember”]
+```
+```objc
+//Objective-C
 
-let age:Int =
-InbeaconSdk.sharedInstance.user[“age”]
-let bodyweight:Double =
-InbeaconSdk.sharedInstance.user[“weight”]
-let isMember:Bool =
-InbeaconSdk.sharedInstance.user[“ismember”]
+//Get and set user properties using methods on the inbeacon instance:
+NSString *email = [InbeaconSdk.sharedInstance userStringForKey: @"email"];
+[InbeaconSdk.sharedInstance setUserString: @“jean” forKey: @"name"];
 
-</td>
-    <td>Objective-C
+//User properties can be NSString or NSNumber:
+NSNumber *age = [InbeaconSdk.sharedInstance userNumberForKey: @"age"]
+[InbeaconSdk.sharedInstance setUserNumber: @79.9 forKey: @"weight"];
+```
+>Properties cannot be removed once created. 
 
-Get and set user properties using methods on the inbeacon instance:
+>When user properties change (for instance when modified on the backend or via an API REST call to the inBeacon server ), a **inb:userinfo** notification is send, which you can process like this:
+```swift
+//Swift
+NSNotificationCenter.default.addObserver(self, selector: #selector(userInfoUpdated), name: Notification.Name(rawValue:"inb:userinfo"), object: nil)
 
-InbeaconSdk *inbeacon =InbeaconSdk.sharedInstance;
-
-NSString *email =
-[inbeacon userStringForKey: @"email"];
-
-[inbeacon setUserString: @“jean”
-forKey: @"name"];
-
-User properties can be NSString or NSNumber:
-
-NSNumber *age =
-[inbeacon userNumberForKey: @"age"]
-
-[inbeacon setUserNumber: @79.9 forKey: @"weight"];
-</td>
-  </tr>
-</table>
-
-
-<table>
-  <tr>
-    <td>Note</td>
-    <td>Properties cannot be removed once created. </td>
-  </tr>
-</table>
-
-
-When user properties change (for instance when modified on the backend or via an API REST call to the inBeacon server ), a **inb:userinfo** notification is send, which you can process like this:
-
-<table>
-  <tr>
-    <td>Swift
-
-NSNotificationCenter.default.addObserver(
-  self,
-  selector: #selector(userInfoUpdated),
-  name: Notification.Name(rawValue:"inb:userinfo"),
-  object: nil)
-
-
-
-@objc func userInfoUpdated(
-notification: Notification) {
-       guard let userInfo:Dictionary<String,String?>
-= (notification.userInfo as? Dictionary<String,String?>) else {
+@objc func userInfoUpdated(notification: Notification) {
+       guard let userInfo:Dictionary<String,String?> = (notification.userInfo as? Dictionary<String,String?>) else {
             return
        }
        switch (userInfo["key"] ?? "")! As String {
        case "name"?:
-       let newname:String=
-InbeaconSdk.sharedInstance
-.user["name"] ?? ""
-...
+         let newname:String = InbeaconSdk.sharedInstance.user["name"] ?? ""
+         ...
        default:
-            break
+         break
        }
     }
-</td>
-    <td>Objective-C
+```
+```objc
+//Objective-C
+[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(onUserInfoChange:) name:@"inb:userinfo" object:nil];
 
-[[NSNotificationCenter defaultCenter]
-addObserver:self selector:@selector(onUserInfoChange:) name:@"inb:userinfo" object:nil];
-
-
--(void)onUserInfoChange:
-(NSNotification*)notification {
-
+-(void)onUserInfoChange:(NSNotification*)notification {
     NSDictionary *changed=[notification userInfo];
     NSString *key=[changed objectForKey:@"key"];
     if ([key isEqualToString: @"name"]) {
        // name property changed
-NSString *newname=
-     [inbeacon userStringForKey: @"name"];
-...
+       NSString *newname= [inbeacon userStringForKey: @"name"];
+       ...
     }
 }
-
-</td>
-  </tr>
-</table>
-
+```
 
 #### Tags
 
 For tags, separate methods are used: hasTag, setTag and resetTag.
-
-<table>
-  <tr>
-    <td>Swift
-
+```swift
+//Swift
 func hasTag(tag) -> Bool
 func setTag(tag: String)
 func resetTag(tag: String)
 
-Example:
-
+//Example:
 if InbeaconSdk.sharedInstance.user.hasTag("test") {
-…
+   …
 }
-
 InbeaconSdk.sharedInstance.user.setTag(“test”)
-
-InbeaconSdk.sharedInstance.user.resetTag(“test”)</td>
-    <td>Objective-C
-
-Example:
+InbeaconSdk.sharedInstance.user.resetTag(“test”)
+```
+```objc
+//Objective-C
 
 if ([InbeaconSdk.sharedInstance userHasTag: @”test”]){
-...
+  ...
 }
-
 [InbeaconSdk.sharedInstance userSetTag: @”test”];
-
 [InbeaconSdk.sharedInstance userResetTag: @”test”];
-</td>
-  </tr>
-</table>
-
+```
 
 ### checkCapabilitiesAndRights
 
