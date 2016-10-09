@@ -204,6 +204,8 @@ User properties are **persistent** on the device, and also **automatically synch
 
 Replication with the backend works both ways: Local updates are send to the server, server updates are send to the backend. Because the device initiates the communication, updates from server to device do not occur immediately but will have to wait until the device starts the next communication cycle.
 
+> Note: Properties cannot be removed once created. 
+
 ```Swift
 //Swift
 
@@ -228,7 +230,7 @@ NSString *email = [InbeaconSdk.sharedInstance userStringForKey: @"email"];
 NSNumber *age = [InbeaconSdk.sharedInstance userNumberForKey: @"age"]
 [InbeaconSdk.sharedInstance setUserNumber: @79.9 forKey: @"weight"];
 ```
->Properties cannot be removed once created. 
+
 
 >When user properties change (for instance when modified on the backend or via an API REST call to the inBeacon server ), a **inb:userinfo** notification is send, which you can process like this:
 ```swift
@@ -242,7 +244,6 @@ NSNotificationCenter.default.addObserver(self, selector: #selector(userInfoUpdat
        switch (userInfo["key"] ?? "")! As String {
        case "name"?:
          let newname:String = InbeaconSdk.sharedInstance.user["name"] ?? ""
-         ...
        default:
          break
        }
@@ -258,7 +259,6 @@ NSNotificationCenter.default.addObserver(self, selector: #selector(userInfoUpdat
     if ([key isEqualToString: @"name"]) {
        // name property changed
        NSString *newname= [inbeacon userStringForKey: @"name"];
-       ...
     }
 }
 ```
