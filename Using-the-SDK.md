@@ -1,7 +1,4 @@
-#### Minimal SDK code integration to get up and running
-
-
-To access the inBeacon sdk framework, include the following header files:
+The InbeaconSdk class is the central point for accessing the inBeacon SDK.
 
 ```objc  
 // Swift
@@ -12,42 +9,40 @@ import InbeaconSdk
 #import <InbeaconSdk/InbeaconSdk.h>
 ```
 
-#### `CreateWith(ClientID:  ClientSecret:)`
-- Initialize the SDK with your credentials
+### InbeaconSdk.CreateWith(ClientID:  ClientSecret:)
+Initialize the SDK with your credentials
+```swift
+//Swift
+class func createWith(clientId: "<your client-ID>",clientSecret: "<your client-secret>") -> InbeaconSdk
+```
+```objc
+//Objective-C
++(inBeaconSdk *) createWithClientID: (NSString *)clientId andClientSecret: (NSString *) clientSecret
+```
 
-  ```swift
-  //Swift
-  InbeaconSdk.createWith(clientId: "<your client-ID>",clientSecret: "<your client-secret>")
-  ```
-  ```objc
-  //Objective-C
-  [InbeaconSdk createWithClientID: @"<your client-ID" andClientSecret: @"<your client-secret>"];
-  ```
-
-  Initialize the SDK with your clientID and clientSecret. These credentials are used for communication with the server.
-  You can find your client-ID and client-Secret in your account overview. See [http://console.inbeacon.nl/accmgr](http://console.inbeacon.nl/accmgr)
-  ##### Example:
-  Initialize the SDK in your appdelegate in the didFinishLaunchingWithOptions method as follows:
-
-  ```swift
+Initialize the SDK with your clientID and clientSecret. These credentials are used for communication with the server.
+You can find your client-ID and client-Secret in your [account overview](http://console.inbeacon.nl/accmgr) 
+  
+>Example:
+>Initialize the SDK in your appdelegate in the `didFinishLaunchingWithOptions` method as follows:
+```swift
   //Swift
   func application(application: UIApplication,didFinishLaunchingWithOptions launchOptions: [NSObject: AnyObject]?) -> Bool {
-
          InbeaconSdk.createWith(clientId: "<your client-ID>",clientSecret:  "<your client-secret>")
          ...
   }
-  ```
-  ```objc
+```
+```objc
   //Objective-C
   - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions: (NSDictionary *) launchOptions {
       [InbeaconSdk createWithClientID: @"<your client-ID>" andClientSecret: @"<your client-Secret>"];     
       …
   }
-  ```
+```
 
-#### `sharedInstance`
+### sharedInstance
 
-- inbeaconWithClientID:andClientSecret returns a singleton instance. You can always obtain this instance by using:
+`inbeaconWithClientID:andClientSecret` returns a singleton instance. You can always obtain this instance by using:
 
   ```objc
   //Swift and Objective-C
