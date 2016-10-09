@@ -90,7 +90,7 @@ func application(_ application: UIApplication, didReceive notification: UILocalN
 ```
 
 
-## didReceiveUserNotification()
+### didReceiveUserNotification()
 >New in xCode 8 / iOS 10
 
 Working with the new iOS 10 UserNotification framework? In that case you can replace the `didReceiveLocalNotification` as described above with a call to `didReceiveUserNotification`
@@ -120,17 +120,14 @@ func userNotificationCenter(_ center: UNUserNotificationCenter,didReceive respon
 }
 ```
 
-#### `logLevel`
-- The SDK can log detailed information to the console, but the amount is controlled by the logLevel. By default, the logLevel is set to `Severe`, but you can increase the loglevel by setting it:
+### logLevel
+The SDK can log detailed information to the console, but the amount is controlled by the logLevel. By default, the logLevel is set to `Severe`, but you can increase the loglevel by setting it:
 
-<table>
-  <tr>
-    <td>Swift
+```swift
+//Swift
+InbeaconSdk.sharedInstance.logLevel = .verbose
 
-InbeaconSdk.sharedInstance.logLevel = .Verbose
-
-enum InbLogLevel: Int, Comparable,
-CustomStringConvertible {
+enum InbLogLevel: Int, Comparable, CustomStringConvertible {
     case verbose = 0
     case debug
     case info
@@ -138,53 +135,37 @@ CustomStringConvertible {
     case error
     case severe
     case none
-}</td>
-    <td>Objective-C
+}
+```
+```objc
+//Objective-C
 
-InbeaconSdk.sharedInstance.logLevel =
-InbLogLevelVerbose;
+InbeaconSdk.sharedInstance.logLevel =InbLogLevelVerbose;
 
 typedef enum {
-InbLogLevelVerbose = 0,
-InbLogLevelDebug,
-InbLogLevelInfo,
-InbLogLevelWarning,
-InbLogLevelError,
-InbLogLevelSevere,
-InbLogLevelNone
-} InbLogLevel;</td>
-  </tr>
-</table>
+  InbLogLevelVerbose = 0,
+  InbLogLevelDebug,
+  InbLogLevelInfo,
+  InbLogLevelWarning,
+  InbLogLevelError,
+  InbLogLevelSevere,
+  InbLogLevelNone
+} InbLogLevel;
+```
 
-
-Logging info is logged in the xcode output console.
-
-The logging level is persistent. It is stored on the device.
-
-The InbLogLevel enum is CustomStringConvertible, so with Swift  it is possible to display the value as a string:
-
-<table>
-  <tr>
-    <td>Swift
-
+- Logging info is logged in the xcode output console. 
+- The logging level is persistent. It is stored on the device.
+- The InbLogLevel enum is CustomStringConvertible, so with Swift  it is possible to display the value as a string:
+```swift
+//Swift
 print("Current loglevel: \(InbeaconSdk.sharedInstance.logLevel)")
-</td>
-    <td>Objective-C
+```
+```objc
+//Objective-C
+NSLog(@”Current loglevel %d”, InbeaconSdk.sharedInstance.logLevel);
+```
 
-NSLog(@”Current loglevel %d”,
- InbeaconSdk.sharedInstance.logLevel);
-</td>
-  </tr>
-</table>
-
-
-<table>
-  <tr>
-    <td>Note</td>
-    <td>You can increase the loglevel  before calling CreateWithClientID: ClientSecret:  to see the complete logdump.</td>
-  </tr>
-</table>
-
+> You can increase the loglevel before calling `CreateWithClientID: ClientSecret:`  to see the complete logdump.
 
 ### IDFA
 
