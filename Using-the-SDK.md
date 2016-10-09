@@ -361,9 +361,9 @@ NSNotificationCenter.default.addObserver(self, selector: #selector(userInfoUpdat
 >### Best practices
 >1. If you want your app to react on a beacon, location or geofence first check out the standard options that the inBeacon SDK offers out of the box. You can send local notifications and show webviews, images, video’s and more without using the SDK events at all. Go to the inBeacon campaign manager and set up a trigger with an action and a view.
 
->2. If you want to react on a beacon, location or geofence and use the notifications to handle this yourself, consider the** inb:AppEvent** first.  You can set up all beacon, location and geofence triggers in the campaign manager and launch an inb:AppEvent when the user opens the local notification. This is easy and flexible, as you can change the trigger later on without changing your app. Use a specific app-event-argument for specific actions, like showing a certain page.
+>2. If you want to react on a beacon, location or geofence and use the notifications to handle this yourself, consider the `inb:AppEvent` first.  You can set up all beacon, location and geofence triggers in the campaign manager and launch an `inb:AppEvent` when the user opens the local notification. This is easy and flexible, as you can change the trigger later on without changing your app. Use a specific app-event-argument for specific actions, like showing a certain page.
 
->3. As a* last resort *you might react to** inb:location, inb:proximity or inb:geofence** events.
+>3. As a last resort you might react to `inb:location`, `inb:proximity` or `inb:geofence` events.
 
 All events start with inb: for namespacing purposes
 
