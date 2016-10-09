@@ -6,7 +6,7 @@ Using CocoaPods, a few application settings must be configured for correct integ
   > xcode 8 from version 2.1 upwards. For Xcode 7 use version 2.0.x
 
   ```ruby
-  pod ‘InbeaconSdk’, '~> 2.1'
+  pod 'InbeaconSdk', '~> 2.1'
   ```
   Also make sure the "use_frameworks!" flag is supplied. A sample Podsfile:
 
