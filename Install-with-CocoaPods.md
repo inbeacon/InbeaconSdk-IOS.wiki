@@ -27,7 +27,7 @@ Using CocoaPods, a few application settings must be configured for correct integ
 </table>
 
 
-1. ##### Add the inbeacon SDK to your podfile
+## 1. Add the inbeacon SDK to your podfile
 
   Add this to your Podfile (xcode 8 from version 2.1 upwards. Xcode 7 up to version 2.0.x)
   ```ruby
@@ -48,7 +48,7 @@ Using CocoaPods, a few application settings must be configured for correct integ
   ```
   After this run ‘pod install’ and you’re good to go.
 
-1. ##### Add descriptions for use of Location
+1. ## Add descriptions for use of Location
 
   Add two text items to the custom target info.
 
@@ -67,7 +67,7 @@ Using CocoaPods, a few application settings must be configured for correct integ
 
   ![image alt text](https://github.com/inbeacon/InbeaconSdk-IOS/blob/master/documentation/image_6.png)
 
-1. ##### Full background mode for location updates (*when using full-background mode only)*
+## 1. Full background mode for location updates (*when using full-background mode only)*
 
   To switch the SDK into full background mode, you will need to add location update background mode to your info.plist / application settings:
 
@@ -78,7 +78,7 @@ Using CocoaPods, a few application settings must be configured for correct integ
   >Note
   >Do NOT turn background mode ON when operating in Restricted-background-mode or Geofenced Location Authorisation mode.  Use this only when running the app in full-background mode for proximity ranging purposes.
 
-1. ##### Embedded content contains swift code *(when using objective-c only)*
+1. ## Embedded content contains swift code *(when using objective-c only)*
 
   The inBeacon SDK is a dynamic swift framework, and for objective-C projects, you need to set the "embedded content contains swift code" flag to ON
 
