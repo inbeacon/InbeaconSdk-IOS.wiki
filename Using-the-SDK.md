@@ -45,48 +45,53 @@ You can find your client-ID and client-Secret in your [account overview](http://
 
 `inbeaconWithClientID:andClientSecret` returns a singleton instance. You can always obtain this instance by using:
 
-  ```objc
-  //Swift and Objective-C
-  InbeaconSdk.sharedInstance
-  ```
-
-
-
-#### `didReceiveLocalNotification()`
-
-- In addition, you need to forward localnotifications to the inBeacon SDK by putting an extra method in your appdelegate:
-  ```swift
-  //Swift
-  InbeaconSdk.sharedInstance.didReceiveLocalNotification(notification)
-  ```
-  ```objc
-  //Objective-C
-  [InbeaconSdk.sharedInstance didReceiveLocalNotification:notification];
-  ```
-
-  Forward the localnotification  in your appdelegate in the didReceiveLocalNotification method as follows:
-  ```swift
-  //Swift
-  func application(_ application: UIApplication, didReceive notification: UILocalNotification) {
+```objc
+//Swift and Objective-C
+InbeaconSdk.sharedInstance
+```
+>Example:
+>increase logging by setting the loglevel to verbose:
+```swift
+// Swift
+InbeaconSdk.sharedInstance.logLevel = .Verbose
+```
+```objc
+// Objective-C
+InbeaconSdk.sharedInstance.logLevel = InbLogLevelVerbose;
+```
+### didReceiveLocalNotification()
+You need to forward localnotifications to the inBeacon SDK by putting an extra method in your appdelegate:
+```swift
+//Swift
+func didReceiveLocalNotification(_ notification: UILocalNotification) -> Bool
+```
+```objc
+//Objective-C
+- (BOOL)didReceiveLocalNotification:(UILocalNotification *)notification
+```
+>Example:
+Forward the localnotification  in your appdelegate in the didReceiveLocalNotification method as follows:
+```swift
+//Swift
+func application(_ application: UIApplication, didReceive notification: UILocalNotification) {
     if !InbeaconSdk.sharedInstance.didReceiveLocalNotification(notification) {
             // not handled by inbeaconSdk, so we need to handle it ourselves (or not..)
     }
-  }
-  ```
-  ```objc
-  //Objective-C
-  - (void)application:(UIApplication *)application didReceiveLocalNotification:(UILocalNotification *)notification {
-
+}
+```
+```objc
+//Objective-C
+- (void)application:(UIApplication *)application didReceiveLocalNotification:(UILocalNotification *)notification {
       if (![InbeaconSdk.sharedInstance didReceiveLocalNotification:notification]) {
             // not handled by inbeaconSdk, so we need to handle it ourselves (or not..)
       }
   }
-  ```
+```
 
 
-#### `didReceiveUserNotification()`
-
-- Working with the iOS 10 UserNotification framework? In that case you can replace the `didReceiveLocalNotification` as described above with a call to `didReceiveUserNotification`
+## didReceiveUserNotification()
+>New in xCode 8 / iOS 10
+Working with the iOS 10 UserNotification framework? In that case you can replace the `didReceiveLocalNotification` as described above with a call to `didReceiveUserNotification`
   ```swift
   //Swift
   InbeaconSdk.sharedInstance.didReceiveUserNotification(notification)
