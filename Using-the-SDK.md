@@ -367,7 +367,7 @@ NSNotificationCenter.default.addObserver(self, selector: #selector(userInfoUpdat
 
 All events start with inb: for namespacing purposes
 
->### `inb:AppEvent`
+### `inb:AppEvent`
 An app-event action has been triggered.
 ```
 Userinfo:
@@ -382,40 +382,37 @@ The argument that is supplied corresponds with the app-argment as given in the s
 
 You can use for instance a page-ID as app-argument to jump to a specific page location in your app.
 
-* `inb:userinfo`
-    <td>A user property has been changed by the backend
+### `inb:userinfo`
+A user property has been changed by the backend
+```
 [
 "Key": user-property  
-]</td>
-  </tr>
-  <tr>
-    <td>inb:region</td>
-    <td>Send when entering or leaving a region (set of beacons with the same UUID)
+]
+
+###inb:region
+Send when entering or leaving a region (set of beacons with the same UUID)
 Userinfo:
+```
 [
 "rid": <id of region>,
 "io": "i" or “o” ,
 "uuid": region.UUIDString
 ]
+```
 
-
-
-</td>
-  </tr>
-  <tr>
-    <td>inb:location</td>
-    <td>Send when entering or leaving a location (set of beacons with the same UUID and major)
-
+### inb:location
+Send when entering or leaving a location (set of beacons with the same UUID and major)
+```
 [
 "uuid": uuid.UUIDString,
 "major": String(major),
 "io": “i” or “o”  
 ]
-</td>
-  </tr>
-  <tr>
-    <td>inb:proximity</td>
-    <td>send when entering or leaving a proximity range
+```
+ 
+### inb:proximity
+send when entering or leaving a proximity range
+```
 [
 "uuid":uuid.UUIDString,
 "major":String(major),
@@ -423,43 +420,34 @@ Userinfo:
 "Io": In.rawValue,   // “i” or “o”
 "prox":prox.rawValue // “N”, “F”, “I” (near/far/imm)
 ]
-</td>
-  </tr>
-  <tr>
-    <td>inb:geofence</td>
-    <td>Send when entering or leaving a geofence
+```
+### inb:geofence
+Send when entering or leaving a geofence
 Userinfo:
+```
 [
 "Fid":id,            // geofence ID see inbeacon beackend
 "io": io.rawValue    // “i” or “o”
-]</td>
-  </tr>
-  <tr>
-    <td>inb:trigger</td>
-    <td>(internal notification)
+]
+```
+
+### inb:trigger
+(internal notification)
 Send when an offline trigger is fired  
+```
 [
 "Id":id              // trigger ID see inbeacon backend
 ]
-</td>
-  </tr>
-  <tr>
-    <td>inb:didreceivelocalnotification</td>
-    <td>(internal notification)
+```
+
+### inb:didreceivelocalnotification
+(internal notification)
 Send when a local notification is opened that was initiated by inbeacon.
+```
 [
 "tid": trigger id    // trigger ID see inbeacon backend
 ]
-</td>
-  </tr>
-</table>
+```
 
+> Instead of using the inb:region, inb:proximity, inb:location, inb:geofence or inb:trigger events, it is more flexible and easier to have your app react on inb:AppEvent and set up the corresponding trigger in the campaign designer.
 
-<table>
-  <tr>
-    <td>Note</td>
-    <td>
-Instead of using the inb:region, inb:proximity, inb:location, inb:geofence or inb:trigger events, it is more flexible and easier to have your app react on inb:AppEvent and set up the corresponding trigger in the campaign designer.
-</td>
-  </tr>
-</table>
