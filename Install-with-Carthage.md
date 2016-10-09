@@ -1,45 +1,13 @@
-Add the inbeacon SDK to your Cartfile with
+# Steps 
+
+## Add the inbeacon SDK to your Cartfile 
 ```ruby
 github "inbeacon/InbeaconSdk-IOS" ~>2.0
 ```
 And run `carthage update`. This will update the universal InbeaconSdk-IOS framework in the Carthage checkouts directory.
 
-### Implementation steps
-
-Using Carthage or downloaded files, a few application settings must be configured for correct integration of the SDK:
-
-<table>
-  <tr>
-    <td>What</td>
-    <td>Why</td>
-  </tr>
-  <tr>
-    <td>1. add the inBeacon framework
-</td>
+## Add the framework to your project
     <td>To include the SDK. Make sure the framework is embedded, as it is a dynamic framework</td>
-  </tr>
-  <tr>
-    <td>2. add descriptions for use of Location </td>
-    <td>In iOS, iBeacon functionality makes your app location-aware. For this reason the app needs two descriptions that are shown in the permission alerts for use of Location. </td>
-  </tr>
-  <tr>
-    <td>3. add resources to your app bundle</td>
-    <td>inBeacon allows you to select customized notification sounds. These files need to be in your main application bundle (notification sounds cannot be included in a framework bundle)</td>
-  </tr>
-  <tr>
-    <td>4. Full background mode for location updates</td>
-    <td>If you choose to run your app in full background mode (recommended for full iBeacon functionality) you need to enable / add this setting. </td>
-  </tr>
-  <tr>
-    <td>5. Embedded code contains Swift	</td>
-    <td>Set this flag to Yes (only for objective-C projects)</td>
-  </tr>
-</table>
-
-
-
-1. ##### Add the framework to your project
-
   Drag the framework to your project and make sure the framework is embedded, as it is a dynamic framework. Dragging it from your project list to the "embedded binaries" chapter is sufficient as this automatically adds it to the linked-framework-and-libraries chapter
 
   ![image alt text](https://github.com/inbeacon/InbeaconSdk-IOS/blob/master/documentation/image_9.png)
@@ -63,7 +31,7 @@ Using Carthage or downloaded files, a few application settings must be configure
   ![image alt text](https://github.com/inbeacon/InbeaconSdk-IOS/blob/master/documentation/image_11.png)
 
 1. Bundle resources for customized notification sounds
-
+    inBeacon allows you to select customized notification sounds. These files need to be in your main application bundle (notification sounds cannot be included in a framework bundle)
   Customized sounds are available for local notifications. In order to use customized notification sounds, copy all files in the *./resources* directory of the SDK to your application bundle. You could do this by drag/dropping these into your "copy bundle resources" section of the Build Phases of your app:
 
   ![image alt text](https://github.com/inbeacon/InbeaconSdk-IOS/blob/master/documentation/image_12.png)
