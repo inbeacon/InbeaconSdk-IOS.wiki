@@ -291,144 +291,79 @@ if ([InbeaconSdk.sharedInstance userHasTag: @”test”]){
 ```
 
 ### checkCapabilitiesAndRights
+Helper method to see if the app has the rights to run location and notification services and test if bluetooth is turned on. Returns nil if there is no problem, or an NSError object is returned that contains information about the issue
 
-Helper method to see if the app has the rights to run location and notification services and test if bluetooth is turned on. Returns nil if there is no problem, or  an NSError object is returned that contains information about the issue
+```swift
+//Swift
 
-<table>
-  <tr>
-    <td>Swift
-
-guard let error : NSError =
-InbeaconSdk.sharedInstance
-    .checkCapabilitiesAndRights() else {
-            return  // all OK
+guard let error : NSError = InbeaconSdk.sharedInstance.checkCapabilitiesAndRights() else {
+     return  // all OK
 }
 // we have an NSError
 error.userInfo["description"] as? String
-error.userInfo["action"] as? String </td>
-    <td>Objective-C
+error.userInfo["action"] as? String
+```
+```objc
+//Objective-C
 
-NSError *error = [InbeaconSdk.sharedInstance
-checkCapabilitiesAndRights];
+NSError *error = [InbeaconSdk.sharedInstance checkCapabilitiesAndRights];
 if (error) {
-...
+   ...
 }
-</td>
-  </tr>
-</table>
-
-
+```
 Errors can be one of the following (not localized, english only)
+- Location services are off. Please go to settings->location services and turn location services on for this app
+- Bluetooth is turned off. Please go to settings and turn bluetooth on
+- Notifications are off. Please go to settings->notifications and allow notifications for this app
 
-<table>
-  <tr>
-    <td>Description</td>
-    <td>Action</td>
-  </tr>
-  <tr>
-    <td>Location services are off
-</td>
-    <td>Please go to settings->location services and turn location services on for this app
-</td>
-  </tr>
-  <tr>
-    <td>Bluetooth is turned off
-</td>
-    <td>Please go to settings and turn bluetooth on
-</td>
-  </tr>
-  <tr>
-    <td>Notifications are off
-</td>
-    <td>Please go to settings->notifications and allow notifications for this app
-</td>
-  </tr>
-</table>
-
-
-<table>
-  <tr>
-    <td>Note</td>
-    <td>Do not call this right after first time app install as user permissions can be asked by iOS at that moment and will only become available after the user has responded to those questions.
-A good place to test this is on applicationWillEnterForeground
-</td>
-  </tr>
-</table>
-
+>Do not call this right after first time app install as user permissions can be asked by iOS at that moment and will only become available after the user has responded to those questions. A good place to test this is on applicationWillEnterForeground
 
 ### checkCapabilitiesAndRightsWithAlert
-
 A very basic method to show the user the action to take when something is not OK.
 
 Shows an alert like this, based on **checkCapabilitiesAndRights**
 
-![image alt text](image_15.png)
+![image alt text](https://github.com/inbeacon/InbeaconSdk-IOS/tree/master/documentation/image_15.png)
 
-<table>
-  <tr>
-    <td>Swift
-
-InbeaconSdk.sharedInstance
-.checkCapabilitiesAndRightsWithAlert()
-</td>
-    <td>Objective-C
-
-[InbeaconSdk.sharedInstance
-checkCapabilitiesAndRightsWithAlert];
-
-</td>
-  </tr>
-</table>
-
+```swift
+//Swift
+InbeaconSdk.sharedInstance.checkCapabilitiesAndRightsWithAlert()
+```
+```objc
+//Objective-C
+[InbeaconSdk.sharedInstance checkCapabilitiesAndRightsWithAlert];
+```
 
 ## SDK events
 
 The SDK sends notifications using the NSNotification mechanism. You can receive these events by creating an observer to the event, example:
 
-<table>
-  <tr>
-    <td>Swift
-
-NSNotificationCenter.default.addObserver(
-  self,
-  selector: #selector(userInfoUpdated),
-  name: Notification.Name(rawValue:"inb:userinfo"),
-  object: nil)
-
-@objc func userInfoUpdated(
-notification: NSNotification) {
-guard let data:Dictionary<String,String?>
-= (notification.userInfo as? Dictionary<String,String?>) else {
-            return  // must be wrong
-       }
-       ...
+```swift
+//Swift
+NSNotificationCenter.default.addObserver(self, selector: #selector(userInfoUpdated), name: Notification.Name(rawValue:"inb:userinfo"), object: nil)
+//
+@objc func userInfoUpdated(notification: NSNotification) {
+  guard let data:Dictionary<String,String?> = (notification.userInfo as? Dictionary<String,String?>) else {
+         return  // must be wrong
+  }
+  ...
 }
-</td>
-    <td>Objective-C
-
-[[NSNotificationCenter defaultCenter]
-addObserver:self selector:@selector(onUserInfoChange:) name:@"inb:userinfo" object:nil];
-
-
--(void)onUserInfoChange:
-(NSNotification*)notification {
-
-    NSDictionary *data=[notification userInfo];
-
+```
+```objc
+//Objective-C
+[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(onUserInfoChange:) name:@"inb:userinfo" object:nil];
+//
+-(void)onUserInfoChange:(NSNotification*)notification {
+  NSDictionary *data=[notification userInfo];
 }
+```
 
-</td>
-  </tr>
-</table>
+>### Best practices
+>1. If you want your app to react on a beacon, location or geofence first check out the standard options that the inBeacon SDK offers out of the box. You can send local notifications and show webviews, images, video’s and more without using the SDK events at all. Go to the inBeacon campaign manager and set up a trigger with an action and a view.
 
+>2. If you want to react on a beacon, location or geofence and use the notifications to handle this yourself, consider the** inb:AppEvent** first.  You can set up all beacon, location and geofence triggers in the campaign manager and launch an inb:AppEvent when the user opens the local notification. This is easy and flexible, as you can change the trigger later on without changing your app. Use a specific app-event-argument for specific actions, like showing a certain page.
 
-### Best practices
-
-1. If you want your app to react on a beacon, location or geofence first check out the standard options that the inBeacon SDK offers out of the box. You can send local notifications and show webviews, images, video’s and more without using the SDK events at all. Go to the inBeacon campaign manager and set up a trigger with an action and a view.
-
-2. If you want to react on a beacon, location or geofence and use the notifications to handle this yourself, consider the** inb:AppEvent** first.  You can set up all beacon, location and geofence triggers in the campaign manager and launch an inb:AppEvent when the user opens the local notification. This is easy and flexible, as you can change the trigger later on without changing your app. Use a specific app-event-argument for specific actions, like showing a certain page.
-
-3. As a* last resort *you might react to** inb:location, inb:proximity or inb:geofence** events.
+>3. As a* last resort *you might react to** inb:location, inb:proximity or inb:geofence** events.
 
 All events start with inb: for namespacing purposes
 
