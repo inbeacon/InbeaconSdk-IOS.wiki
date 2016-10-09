@@ -59,6 +59,7 @@ InbeaconSdk.sharedInstance.logLevel = .Verbose
 // Objective-C
 InbeaconSdk.sharedInstance.logLevel = InbLogLevelVerbose;
 ```
+
 ### didReceiveLocalNotification()
 You need to forward localnotifications to the inBeacon SDK by putting an extra method in your appdelegate:
 ```swift
