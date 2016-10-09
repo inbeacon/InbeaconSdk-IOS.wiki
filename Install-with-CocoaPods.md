@@ -61,3 +61,5 @@ Using CocoaPods, a few application settings must be configured for correct integ
 
   ![image alt text](https://github.com/inbeacon/InbeaconSdk-IOS/blob/master/documentation/image_8.png)
 
+
+`Previous:` [Installing the SDK](https://github.com/inbeacon/InbeaconSdk-IOS/wiki/Installing-the-SDK)   `Next:` [Using the SDK](https://github.com/inbeacon/InbeaconSdk-IOS/wiki/Using-the-SDK)
