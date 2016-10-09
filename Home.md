@@ -3,10 +3,10 @@
 ## inBeacon iOS xCode Swift and Objective-C SDK guide
 This document describes the latest version of the inBeacon iOS xCode SDK
 
-### [Before you start](https://github.com/inbeacon/InbeaconSdk-IOS/wiki/Before-you-start)  
-### [Adding the inBeacon SDK to your app](https://github.com/inbeacon/InbeaconSdk-IOS/wiki/Adding-the-inBeacon-SDK-to-your-app)  
-### [Before you start](https://github.com/inbeacon/InbeaconSdk-IOS/wiki/Before-you-start)  
-### [Before you start](https://github.com/inbeacon/InbeaconSdk-IOS/wiki/Before-you-start)  
+#### [Before you start](https://github.com/inbeacon/InbeaconSdk-IOS/wiki/Before-you-start)  
+#### [Adding the inBeacon SDK to your app](https://github.com/inbeacon/InbeaconSdk-IOS/wiki/Adding-the-inBeacon-SDK-to-your-app)  
+#### [Before you start](https://github.com/inbeacon/InbeaconSdk-IOS/wiki/Before-you-start)  
+#### [Before you start](https://github.com/inbeacon/InbeaconSdk-IOS/wiki/Before-you-start)  
 
 ### inBeacon SDK’s platform support
 Integrating inBeacon is now easier than ever. It’s a matter of pasting a few lines of code to integrate our SDK into your project. The inBeacon mobile SDK’s are available for the following platforms:
