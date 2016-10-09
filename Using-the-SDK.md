@@ -233,10 +233,10 @@ NSNumber *age = [InbeaconSdk.sharedInstance userNumberForKey: @"age"]
 
 
 >When user properties change (for instance when modified on the backend or via an API REST call to the inBeacon server ), a **inb:userinfo** notification is send, which you can process like this:
+
 ```swift
 //Swift
 NSNotificationCenter.default.addObserver(self, selector: #selector(userInfoUpdated), name: Notification.Name(rawValue:"inb:userinfo"), object: nil)
-
 @objc func userInfoUpdated(notification: Notification) {
        guard let userInfo:Dictionary<String,String?> = (notification.userInfo as? Dictionary<String,String?>) else {
             return
@@ -252,7 +252,6 @@ NSNotificationCenter.default.addObserver(self, selector: #selector(userInfoUpdat
 ```objc
 //Objective-C
 [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(onUserInfoChange:) name:@"inb:userinfo" object:nil];
-
 -(void)onUserInfoChange:(NSNotification*)notification {
     NSDictionary *changed=[notification userInfo];
     NSString *key=[changed objectForKey:@"key"];
