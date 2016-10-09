@@ -53,4 +53,4 @@ The inBeacon SDK is a dynamic swift framework, and for objective-C projects, you
 
 ![image alt text](https://github.com/inbeacon/InbeaconSdk-IOS/blob/master/documentation/image_14.png)
 
-
+`Previous:` [Installing the SDK](https://github.com/inbeacon/InbeaconSdk-IOS/wiki/Installing-the-SDK)   `Next:` [Using the SDK](https://github.com/inbeacon/InbeaconSdk-IOS/wiki/Using-the-SDK)
