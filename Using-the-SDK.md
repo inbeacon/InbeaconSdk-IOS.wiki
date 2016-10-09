@@ -323,7 +323,7 @@ A very basic method to show the user the action to take when something is not OK
 
 Shows an alert like this, based on **checkCapabilitiesAndRights**
 
-![image alt text](https://github.com/inbeacon/InbeaconSdk-IOS/tree/master/documentation/image_15.png)
+![image alt text](https://github.com/inbeacon/InbeaconSdk-IOS/blob/master/documentation/image_15.png)
 
 ```swift
 //Swift
