@@ -2,7 +2,7 @@
 
 ### Permissions
 
-When the SDK is integrated into an app, the app will request some permissions from the enduser.  If the app already needed those permissions before integration of the SDK,  these permissions will not be requested again. These permissions are requested once after installation when the app is started (and the inBeacon SDK is initialized).
+When the SDK is integrated into an app, the app will request some permissions.  If the app already needed those permissions before integration of the SDK,  these permissions will not be requested again. These permissions are requested once after installation when the app is started (and the inBeacon SDK is initialized).
 
 ##### Application would like to send you notifications
 
