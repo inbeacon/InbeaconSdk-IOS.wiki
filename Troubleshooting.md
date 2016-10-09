@@ -22,19 +22,11 @@ ld: symbol(s) not found for architecture x86_64`
 ##### Solution:
 - You used the iphoneOS version of the framework for a simulator environment. Use the “universal” version of the framework. The iphoneOS version only contains the arm7 and arm64 architectures. 
 
-App crash
-0x100149a10 <+3120>: brk    #0x1  EXC_BREAKPOINT
-
-</td>
-    <td>Make sure there are no “invisible” characters like unicode  zero-width-space in the client-ID or client-secret.
-
-This can be the result from copy-paste from this document.</td>
-  </tr>
-</table>
+### App crash 
+`App crash 0x100149a10 <+3120>: brk    #0x1  EXC_BREAKPOINT`
+##### Solution:
+Make sure there are no “invisible” characters like unicode  zero-width-space in the client-ID or client-secret.
+This can be the result from copy-pasting from PDF documents etc.
 
 
-If you are running into problems while integrating the SDK you can always create a ticket using the help button at the bottom of the screen in the inbeacon backend (console.inbeacon.nl)
-
-![image alt text](image_16.png)
-
-Or email to [support@inbeacon.nl](mailto:support@inbeacon.nl)
+>If you are running into problems while integrating the SDK you can always create a ticket using the help button at the bottom of the screen in the inbeacon backend (console.inbeacon.nl) or email to [support@inbeacon.nl](mailto:support@inbeacon.nl)
