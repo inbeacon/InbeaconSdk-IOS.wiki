@@ -182,45 +182,19 @@ InbeaconSdk.sharedInstance.IDFA = ASIdentifierManager.shared().advertisingIdenti
 InbeaconSdk.sharedInstance.IDFA = [[[ASIdentifierManager sharedManager] advertisingIdentifier] UUIDString];
 ```
 
-> you need to specify the use of the IDFA on app submission. See https://developer.apple.com/news/?id=08282014a
+> you need to specify the use of the IDFA on app submission. 
 
 ### User properties and tags
 
 The inBeacon backend has user information for each device. The user information are properties that fall in any of the 3 categories:
 
 * Fixed properties. These always exist and control specific functionality. These are the fixed properties
-
-<table>
-  <tr>
-    <td>properties</td>
-    <td>Description</td>
-  </tr>
-  <tr>
-    <td>name</td>
-    <td>Full user name, both first and family name. Example ‘Dwight Schulz’</td>
-  </tr>
-  <tr>
-    <td>email</td>
-    <td>User email. Example: ‘dwight@a-team.com’ </td>
-  </tr>
-  <tr>
-    <td>gender</td>
-    <td>User gender: male, female or unknown</td>
-  </tr>
-  <tr>
-    <td>country</td>
-    <td>ISO3166 country code</td>
-  </tr>
-  <tr>
-    <td>id</td>
-    <td>inBeacon unique user id (read-only)</td>
-  </tr>
-  <tr>
-    <td>avatar</td>
-    <td>URL to user avatar</td>
-  </tr>
-</table>
-
+  - `name`: Full user name, both first and family name. Example ‘Dwight Schulz’
+  - `email`: User email. Example: ‘dwight@a-team.com’
+  - `gender`: User gender: male, female or unknown
+  - `country`: ISO3166 country code
+  - `id`: inBeacon unique user id (read-only)
+  - `avatar`: URL to user avatar
 
 * Custom properties. You can define other properties, like "facebook-ID" or “age”
 
