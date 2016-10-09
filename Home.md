@@ -3,7 +3,6 @@
 ## inBeacon iOS xCode Swift and Objective-C SDK guide
 This document describes the latest version of the inBeacon iOS xCode SDK
 
-## Index
 ### [Before you start](https://github.com/inbeacon/InbeaconSdk-IOS/wiki/Before-you-start)  
 ### [Before you start](https://github.com/inbeacon/InbeaconSdk-IOS/wiki/Before-you-start)  
 ### [Before you start](https://github.com/inbeacon/InbeaconSdk-IOS/wiki/Before-you-start)  
