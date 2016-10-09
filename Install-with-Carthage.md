@@ -29,30 +29,27 @@ Drag the framework to your project and make sure the framework is embedded, as i
 
   ![image alt text](https://github.com/inbeacon/InbeaconSdk-IOS/blob/master/documentation/image_11.png)
 
-1. Bundle resources for customized notification sounds
-    inBeacon allows you to select customized notification sounds. These files need to be in your main application bundle (notification sounds cannot be included in a framework bundle)
-  Customized sounds are available for local notifications. In order to use customized notification sounds, copy all files in the *./resources* directory of the SDK to your application bundle. You could do this by drag/dropping these into your "copy bundle resources" section of the Build Phases of your app:
+## Bundle resources for customized notification sounds
+Customized sounds are available for local notifications. In order to use customized notification sounds, copy all files in the *./resources* directory of the SDK to your application bundle. You could do this by drag/dropping these into your "copy bundle resources" section of the Build Phases of your app:
 
   ![image alt text](https://github.com/inbeacon/InbeaconSdk-IOS/blob/master/documentation/image_12.png)
 
-  Customized sounds can be selected in the campaign action of the inBeacon backend console.
+Customized sounds can be selected in the campaign action of the inBeacon backend console.
 
-1. Full background mode for location updates (*when using full-background mode only)*
+## Full background mode for location updates 
+> Only when using full-background mode
 
-  To switch the SDK into full background mode, you will need to add location update background mode to your info.plist / application settings:
+This allows ranging of beacon proximities in the background at any time, and removes the 3 minutes limit on ranging after entering a region. To switch the SDK into full background mode, you will need to add location update background mode to your info.plist / application settings:
 
-  Turn background Mode on for Location updates. This allows ranging of beacon proximities in the background at any time, and removes the 3 minutes limit on ranging after entering a region.
+![image alt text](https://github.com/inbeacon/InbeaconSdk-IOS/blob/master/documentation/image_13.png)
 
-  ![image alt text](https://github.com/inbeacon/InbeaconSdk-IOS/blob/master/documentation/image_13.png)
-
-  >Note
-  >Do NOT turn background mode ON when operating in Restricted-background-mode or Geofenced Location Authorisation mode.  Use this only when running the app in full-background mode for proximity ranging purposes.
+>Do NOT turn background mode ON when operating in Restricted-background-mode or Geofenced Location Authorisation mode.  Use this only when running the app in full-background mode for proximity ranging purposes.
 
 
-1. Embedded content contains swift code
+## Embedded content contains swift code
 
-  The inBeacon SDK is a dynamic swift framework, and for objective-C projects, you need to set the "embedded content contains swift code" flag to ON
+The inBeacon SDK is a dynamic swift framework, and for objective-C projects, you need to set the "embedded content contains swift code" flag to ON
 
-  ![image alt text](https://github.com/inbeacon/InbeaconSdk-IOS/blob/master/documentation/image_14.png)
+![image alt text](https://github.com/inbeacon/InbeaconSdk-IOS/blob/master/documentation/image_14.png)
 
 
