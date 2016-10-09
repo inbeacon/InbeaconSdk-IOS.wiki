@@ -169,41 +169,20 @@ NSLog(@”Current loglevel %d”, InbeaconSdk.sharedInstance.logLevel);
 
 ### IDFA
 
-The IDFA ("id for advertisers") can be used if you want to add functionality like Ad-retargeting. Because an app can’t always use the IDFA and apple might reject your app if the requirements for IDFA use are not followed.
+The IDFA ("id for advertisers") can be used if you want to add functionality like Ad-retargeting. 
 
-For this reason, obtaining the IDFA is kept out of the SDK, and you need to supply it yourself. You might do this right after or before CreateWithClientID: ClientSecret:
+An app can’t always use the IDFA and apple might reject your app if the requirements for IDFA use are not followed. For this reason, obtaining the IDFA is kept out of the SDK, and you need to supply it yourself. You might do this right after or before `CreateWithClientID: ClientSecret:`
 
-<table>
-  <tr>
-    <td>Swift
+```swift
+//Swift
+InbeaconSdk.sharedInstance.IDFA = ASIdentifierManager.shared().advertisingIdentifier?.uuidString
+```
+```objc
+//Objective-C
+InbeaconSdk.sharedInstance.IDFA = [[[ASIdentifierManager sharedManager] advertisingIdentifier] UUIDString];
+```
 
-IDFA: String?
-
-InbeaconSdk.sharedInstance.IDFA =
-ASIdentifierManager.shared()
-.advertisingIdentifier?.uuidString
-
-</td>
-    <td>Objective-C
-
-(NSString *) IDFA
-
-InbeaconSdk.sharedInstance.IDFA =
-[[[ASIdentifierManager sharedManager]
-   advertisingIdentifier] UUIDString];
-
-</td>
-  </tr>
-</table>
-
-
-<table>
-  <tr>
-    <td>Note</td>
-    <td>you need to specify the use of the IDFA on app submission. See https://developer.apple.com/news/?id=08282014a</td>
-  </tr>
-</table>
-
+> you need to specify the use of the IDFA on app submission. See https://developer.apple.com/news/?id=08282014a
 
 ### User properties and tags
 
