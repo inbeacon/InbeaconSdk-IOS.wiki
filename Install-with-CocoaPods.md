@@ -2,35 +2,10 @@
 
 Using CocoaPods, a few application settings must be configured for correct integration of the SDK:
 
-<table>
-  <tr>
-    <td>What</td>
-    <td>Why</td>
-  </tr>
-  <tr>
-    <td>1. Add the inBeaconSDK to your Podfile </td>
-    <td>
-</td>
-  </tr>
-  <tr>
-    <td>2. Add descriptions for use of Location </td>
-    <td>In iOS, iBeacon functionality makes your app location-aware. For this reason the app needs two descriptions that are shown in the permission alerts for use of Location. </td>
-  </tr>
-  <tr>
-    <td>3. Full background mode for location updates (optional)</td>
-    <td>If you choose to run your app in full background mode  you need to enable / add this setting. </td>
-  </tr>
-  <tr>
-    <td>4. Embedded code contains Swift	</td>
-    <td>Set this flag to Yes (only for objective-C projects)</td>
-  </tr>
-</table>
-
-
-## 1. Add the inbeacon SDK to your podfile
+## Add the inbeacon SDK to your podfile
   To get the latest version of the InbeaconSdk from cocoapods, add this to your Podfile 
-  - xcode 8 from version 2.1 upwards. 
-  - Xcode 7 use version 2.0.x
+  > xcode 8 from version 2.1 upwards. 
+  > Xcode 7 use version 2.0.x
   ```ruby
   pod ‘InbeaconSdk’, '~> 2.1'
   ```
@@ -69,7 +44,7 @@ Using CocoaPods, a few application settings must be configured for correct integ
   ![image alt text](https://github.com/inbeacon/InbeaconSdk-IOS/blob/master/documentation/image_6.png)
 
 ## 1. Full background mode for location updates (*when using full-background mode only)*
-
+  If you choose to run your app in full background mode  you need to enable / add this setting.
   To switch the SDK into full background mode, you will need to add location update background mode to your info.plist / application settings:
 
   Turn background Mode on for Location updates. This allows ranging of beacon proximities in the background at any time, and removes the 3 minutes limit on ranging after entering a region.
