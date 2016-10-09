@@ -59,10 +59,10 @@ Disadvantages:
 
 > We were able to get applications approved with the following text:
 in English:
-Note: Continued use of GPS and <app name> running in the background can dramatically decrease battery life. [app name] will automatically shut down if you run it in the background and leave [description of location where ibeacons are used]
+Note: Continued use of GPS and [app name] running in the background can dramatically decrease battery life. [app name] will automatically shut down if you run it in the background and leave [description of location where ibeacons are used]
 
 > in Dutch:
-Opmerking: Langdurig gebruik van GPS en <app naam> kan de levensduur van de accu drastisch verminderen. <app naam> zal automatisch afsluiten zodra u <omschrijving van de locatie waar de ibeacons worden gebruikt> verlaat.
+Opmerking: Langdurig gebruik van GPS en [app naam] kan de levensduur van de accu drastisch verminderen. [app naam] zal automatisch afsluiten zodra u [omschrijving van de locatie waar de ibeacons worden gebruikt] verlaat.
 
 #### Selective Location Authorisation mode
 
@@ -80,10 +80,6 @@ Disadvantages
 - all disadvantages of restricted background mode
 
 >Important: Please note that permissions will only be asked once. If an enduser decides to decline the permission and the trigger fires for the second time, iOS will not ask the permission again.
-
-</td>
-  </tr>
-</table>
 
 
 Using full, restricted background mode or Selective Location Autorisation mode depends on your specific situation.
