@@ -462,5 +462,6 @@ Send when a local notification is opened that was initiated by inbeacon.
 ```
 
 ---
-> Instead of using the inb:region, inb:proximity, inb:location, inb:geofence or inb:trigger events, it is more flexible and easier to have your app react on inb:AppEvent and set up the corresponding trigger in the campaign designer.
+Instead of using the inb:region, inb:proximity, inb:location, inb:geofence or inb:trigger events, it is more flexible and easier to have your app react on inb:AppEvent and set up the corresponding trigger in the campaign designer.
 
+`Previous:` [Installing the SDK](https://github.com/inbeacon/InbeaconSdk-IOS/wiki/Installing-the-SDK)   `Next:` [Simple example, minimal setup](https://github.com/inbeacon/InbeaconSdk-IOS/wiki/Example-code)
