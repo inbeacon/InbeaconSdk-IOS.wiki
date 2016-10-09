@@ -47,6 +47,7 @@ This allows ranging of beacon proximities in the background at any time, and rem
 
 
 ## Embedded content contains swift code
+>xCode 7, only when using objective-c
 
 The inBeacon SDK is a dynamic swift framework, and for objective-C projects, you need to set the "embedded content contains swift code" flag to ON
 
