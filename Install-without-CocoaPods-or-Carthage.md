@@ -48,6 +48,7 @@ To switch the SDK into full background mode, turn background Mode on for Locatio
 
 
 ## Embedded content contains swift code
+>xCode 7, only when using objective-c
 
 The inBeacon SDK is a dynamic swift framework, and for objective-C projects, you need to set the "embedded content contains swift code" flag to ON
 
