@@ -27,21 +27,21 @@ When the SDK is integrated into an app, the app will request some permissions fr
 
 ##### Application would like to send you notifications
 
-![image alt text](documentation/image_1.png)
+![image alt text](https://github.com/inbeacon/InbeaconSdk-IOS/blob/master/documentation/image_1.png)
 
 ##### Application would like to access your location even when you are not using the app.
 
-![image alt text](documentation/image_2.png)
+![image alt text](https://github.com/inbeacon/InbeaconSdk-IOS/blob/master/documentation/image_2.png)
 
 It is also possible to run the SDK in "Selective Location Authorisation" mode (SDK 1.3.5 and up). In this case the SDK asks for “when in use” access only, and asks for “even when you are not using the app” mode at the moment the campaign action “ask background location-scanning permission” is triggered. (see below)
 
 ##### When bluetooth is turned off:
 
-![image alt text](documentation/image_3.png)
+![image alt text](https://github.com/inbeacon/InbeaconSdk-IOS/blob/master/documentation/image_3.png)
 
 > After running a few days, the user gets a notification that the app is looking for beacons or geofences (even when no beacons or geofences are actually found). We found out that this message is always given in combination with message 2), and is not related to the actual location or iBeacon features used in the app.
 
-> ![image alt text](documentation/image_4.png)
+> ![image alt text](https://github.com/inbeacon/InbeaconSdk-IOS/blob/master/documentation/image_4.png)
 
 When the SDK is running in  "Selective Location Authorisation" mode, this message is not send until after the user was asked to add background scanning.
 
@@ -214,7 +214,7 @@ Using CocoaPods, a few application settings must be configured for correct integ
   >Note
   >Without these, the app never asks for permission to use location and inBeacon won’t function !
 
-  ![image alt text](documentation/image_5.png)
+  ![image alt text](https://github.com/inbeacon/InbeaconSdk-IOS/blob/master/documentation/image_5.png)
 
   Add: **NSLocationAlwaysUsageDescription**   
 
@@ -224,7 +224,7 @@ Using CocoaPods, a few application settings must be configured for correct integ
 
   Text that is shown under the permission dialog when asked for "while using the app in the foreground". This is only necessary when using the 2-step “Selective Location Authorisation” mode.
 
-  ![image alt text](documentation/image_6.png)
+  ![image alt text](https://github.com/inbeacon/InbeaconSdk-IOS/blob/master/documentation/image_6.png)
 
 1. ##### Full background mode for location updates (*when using full-background mode only)*
 
@@ -232,7 +232,7 @@ Using CocoaPods, a few application settings must be configured for correct integ
 
   Turn background Mode on for Location updates. This allows ranging of beacon proximities in the background at any time, and removes the 3 minutes limit on ranging after entering a region.
 
-  ![image alt text](documentation/image_7.png)
+  ![image alt text](https://github.com/inbeacon/InbeaconSdk-IOS/blob/master/documentation/image_7.png)
 
   >Note
   >Do NOT turn background mode ON when operating in Restricted-background-mode or Geofenced Location Authorisation mode.  Use this only when running the app in full-background mode for proximity ranging purposes.
@@ -241,7 +241,7 @@ Using CocoaPods, a few application settings must be configured for correct integ
 
   The inBeacon SDK is a dynamic swift framework, and for objective-C projects, you need to set the "embedded content contains swift code" flag to ON
 
-  ![image alt text](documentation/image_8.png)
+  ![image alt text](https://github.com/inbeacon/InbeaconSdk-IOS/blob/master/documentation/image_8.png)
 
 
 ### Using Carthage
@@ -302,7 +302,7 @@ Using Carthage or downloaded files, a few application settings must be configure
 
   Drag the framework to your project and make sure the framework is embedded, as it is a dynamic framework. Dragging it from your project list to the "embedded binaries" chapter is sufficient as this automatically adds it to the linked-framework-and-libraries chapter
 
-  ![image alt text](documentation/image_9.png)
+  ![image alt text](https://github.com/inbeacon/InbeaconSdk-IOS/blob/master/documentation/image_9.png)
 
 1. ##### Add descriptions for use of Location
 
@@ -310,7 +310,7 @@ Using Carthage or downloaded files, a few application settings must be configure
   >Note
   >Without these, the app never asks for permission to use location and inBeacon won’t function!
 
-  ![image alt text](documentation/image_10.png)
+  ![image alt text](https://github.com/inbeacon/InbeaconSdk-IOS/blob/master/documentation/image_10.png)
 
   Add: **NSLocationAlwaysUsageDescription**   
 
@@ -320,13 +320,13 @@ Using Carthage or downloaded files, a few application settings must be configure
 
   Text that is shown under the permission dialog when asked for "while using the app in the foreground". This is only necessary when using the 2-step “Selective Location Authorisation” mode.
 
-  ![image alt text](documentation/image_11.png)
+  ![image alt text](https://github.com/inbeacon/InbeaconSdk-IOS/blob/master/documentation/image_11.png)
 
 1. Bundle resources for customized notification sounds
 
   Customized sounds are available for local notifications. In order to use customized notification sounds, copy all files in the *./resources* directory of the SDK to your application bundle. You could do this by drag/dropping these into your "copy bundle resources" section of the Build Phases of your app:
 
-  ![image alt text](documentation/image_12.png)
+  ![image alt text](https://github.com/inbeacon/InbeaconSdk-IOS/blob/master/documentation/image_12.png)
 
   Customized sounds can be selected in the campaign action of the inBeacon backend console.
 
@@ -336,7 +336,7 @@ Using Carthage or downloaded files, a few application settings must be configure
 
   Turn background Mode on for Location updates. This allows ranging of beacon proximities in the background at any time, and removes the 3 minutes limit on ranging after entering a region.
 
-  ![image alt text](documentation/image_13.png)
+  ![image alt text](https://github.com/inbeacon/InbeaconSdk-IOS/blob/master/documentation/image_13.png)
 
   >Note
   >Do NOT turn background mode ON when operating in Restricted-background-mode or Geofenced Location Authorisation mode.  Use this only when running the app in full-background mode for proximity ranging purposes.
@@ -346,7 +346,7 @@ Using Carthage or downloaded files, a few application settings must be configure
 
   The inBeacon SDK is a dynamic swift framework, and for objective-C projects, you need to set the "embedded content contains swift code" flag to ON
 
-  ![image alt text](documentation/image_14.png)
+  ![image alt text](https://github.com/inbeacon/InbeaconSdk-IOS/blob/master/documentation/image_14.png)
 
 
 
