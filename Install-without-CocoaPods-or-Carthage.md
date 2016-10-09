@@ -1,4 +1,4 @@
-### Using files from the github repository
+# Using files from the github repository
 
 - Universal `InbeaconSdk.framework` : everything included for working with the inBeacon API Architectures in the inBeaconSdk framework are: i386 x86_64 armv7 arm64
 
@@ -6,11 +6,7 @@
 
 - Resources directory with notification sounds to be copied into your app bundle
 
->Note
->Two example xcode projects are provided (one in objective-C and one in swift) in the example directory.
-
-
-### Steps
+# Steps
 
 Using Carthage or downloaded files, a few application settings must be configured for correct integration of the SDK:
 
