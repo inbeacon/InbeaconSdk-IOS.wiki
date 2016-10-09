@@ -4,4 +4,4 @@ You can integrate the SDK using [_CocoaPods_](https://cocoapods.org/) or [_Carth
 
 * [Install with CocoaPods](https://github.com/inbeacon/InbeaconSdk-IOS/wiki/Install-with-CocoaPods)
 * [Install with Carthage](https://github.com/inbeacon/InbeaconSdk-IOS/wiki/Install-with-Carthage)
-* [Install without CocoaPods or Carthage]()
+* [Install without CocoaPods or Carthage](https://github.com/inbeacon/InbeaconSdk-IOS/wiki/Install-without-CocoaPods-or-Carthage)
