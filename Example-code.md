@@ -44,3 +44,5 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     [InbeaconSdk.sharedInstance didReceiveLocalNotification:notification];
 }
 ```
+
+`Previous:` [Using the SDK](https://github.com/inbeacon/InbeaconSdk-IOS/wiki/Using-the-SDK) `Next:` [Troubleshooting](https://github.com/inbeacon/InbeaconSdk-IOS/wiki/Troubleshooting)  
