@@ -4,7 +4,7 @@
 This document describes the latest version of the inBeacon iOS xCode SDK
 
 * [Before you start](https://github.com/inbeacon/InbeaconSdk-IOS/wiki/Before-you-start)  
-* [Adding the SDK to your app](https://github.com/inbeacon/InbeaconSdk-IOS/wiki/Adding-the-SDK-to-your-app)  
+* [Installing the SDK](https://github.com/inbeacon/InbeaconSdk-IOS/wiki/Installing-the-SDK)  
 * [Using the SDK](https://github.com/inbeacon/InbeaconSdk-IOS/wiki/Using-the-SDK)  
 * [Troubleshooting](https://github.com/inbeacon/InbeaconSdk-IOS/wiki/Troubleshooting)  
 
