@@ -42,9 +42,8 @@ Using CocoaPods, a few application settings must be configured for correct integ
 
   ![image alt text](https://github.com/inbeacon/InbeaconSdk-IOS/blob/master/documentation/image_6.png)
 
-## 1. Full background mode for location updates (*when using full-background mode only)*
-  If you choose to run your app in full background mode  you need to enable / add this setting.
-  To switch the SDK into full background mode, you will need to add location update background mode to your info.plist / application settings:
+## Full background mode for location updates *(when using full-background mode only)*
+  If you choose to run your app in full background mode you will need to add location update background mode to your info.plist / application settings:
 
   Turn background Mode on for Location updates. This allows ranging of beacon proximities in the background at any time, and removes the 3 minutes limit on ranging after entering a region.
 
@@ -53,7 +52,7 @@ Using CocoaPods, a few application settings must be configured for correct integ
   >Note
   >Do NOT turn background mode ON when operating in Restricted-background-mode or Geofenced Location Authorisation mode.  Use this only when running the app in full-background mode for proximity ranging purposes.
 
-1. ## Embedded content contains swift code *(when using objective-c only)*
+## Embedded content contains swift code *(when using objective-c only)*
 
   The inBeacon SDK is a dynamic swift framework, and for objective-C projects, you need to set the "embedded content contains swift code" flag to ON
 
