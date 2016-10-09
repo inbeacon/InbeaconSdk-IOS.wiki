@@ -54,7 +54,8 @@ Using CocoaPods, a few application settings must be configured for correct integ
   >Note
   >Do NOT turn background mode ON when operating in Restricted-background-mode or Geofenced Location Authorisation mode.  Use this only when running the app in full-background mode for proximity ranging purposes.
 
-## Embedded content contains swift code *(when using objective-c only)*
+## Embedded content contains swift code 
+  > xCode 7, only when using objective-c 
 
   The inBeacon SDK is a dynamic swift framework, and for objective-C projects, you need to set the "embedded content contains swift code" flag to ON
 
