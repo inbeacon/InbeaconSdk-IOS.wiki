@@ -367,15 +367,8 @@ NSNotificationCenter.default.addObserver(self, selector: #selector(userInfoUpdat
 
 All events start with inb: for namespacing purposes
 
-<table>
-  <tr>
-    <td>Notification</td>
-    <td>Description</td>
-  </tr>
-  <tr>
-    <td>inb:AppEvent
-</td>
-    <td>An app-event action has been triggered.
+* `inb:AppEvent`
+An app-event action has been triggered.
 ```
 Userinfo:
 [
@@ -385,15 +378,11 @@ Userinfo:
 ```
 You can define an app-event in the campaign designer:
 
-
-
 The argument that is supplied corresponds with the app-argment as given in the send-application-event box (xyzzy in this example)
 
 You can use for instance a page-ID as app-argument to jump to a specific page location in your app.
-</td>
-  </tr>
-  <tr>
-    <td>inb:userinfo</td>
+
+* `inb:userinfo`
     <td>A user property has been changed by the backend
 [
 "Key": user-property  
